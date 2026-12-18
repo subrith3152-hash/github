@@ -1,0 +1,393 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yamaha 3D Showroom</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #030817;
+    color: white;
+}
+
+/* HEADER */
+
+header {
+    padding: 20px 5%;
+    background: #050b1c;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #008cff;
+}
+
+header h1 {
+    color: #00aaff;
+    font-size: 28px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 12px;
+}
+
+/* HERO */
+
+.hero {
+    text-align: center;
+    padding: 65px 15px;
+    background: linear-gradient(120deg,#00112e,#003c78,#050817);
+}
+
+.hero h2 {
+    font-size: 45px;
+    color: #00c8ff;
+    text-shadow: 0 0 20px #008cff;
+}
+
+.hero p {
+    margin-top: 15px;
+    letter-spacing: 3px;
+}
+
+/* SHOWROOM */
+
+.showroom {
+    padding: 45px 6%;
+    background:
+    radial-gradient(ellipse at center,#102a50,#030817 75%);
+}
+
+.heading {
+    text-align: center;
+    color: #00c8ff;
+    margin-bottom: 35px;
+    font-size: 30px;
+}
+
+.bike-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
+    gap: 35px;
+}
+
+/* BIKE CARD */
+
+.bike-card {
+    background: linear-gradient(145deg,#122340,#050b19);
+    border: 2px solid #007dff;
+    border-radius: 20px;
+    padding: 22px;
+    text-align: center;
+    box-shadow: 0 0 25px #007dff55;
+    transition: .5s;
+}
+
+.bike-card:hover {
+    transform: perspective(1000px) rotateY(4deg)
+    translateY(-10px);
+    box-shadow: 0 0 35px #008cff;
+}
+
+.bike-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    transition: .5s;
+}
+
+.bike-card:hover img {
+    transform: scale(1.08);
+}
+
+.bike-card h2 {
+    color: #00c8ff;
+    margin: 15px;
+}
+
+/* DETAILS */
+
+.details {
+    display: flex;
+    justify-content: space-around;
+    background: #07172d;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 15px 0;
+    line-height: 1.8;
+}
+
+.details span {
+    color: #00c8ff;
+    font-weight: bold;
+}
+
+/* CUSTOMIZATION */
+
+.custom {
+    background: #07101e;
+    padding: 18px;
+    border-radius: 12px;
+    text-align: left;
+}
+
+.custom h3 {
+    color: #00c8ff;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 7px;
+    background: #14243c;
+    border: 1px solid #008cff;
+    border-radius: 7px;
+    color: white;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 18px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 15px #008cff;
+}
+
+button:hover {
+    background: #00c8ff;
+    color: black;
+}
+
+.result {
+    margin-top: 15px;
+    background: #102d4a;
+    padding: 15px;
+    border-radius: 8px;
+    line-height: 2;
+    color: #00e1ff;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 30px;
+    text-align: center;
+    background: #050b1c;
+    border-top: 2px solid #008cff;
+    color: #aaa;
+}
+
+@media(max-width:600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 5px;
+    }
+
+    .hero h2 {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>YAMAHA</h1>
+
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#rx100">RX100</a>
+        <a href="#r15">R15</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <h2>YAMAHA 3D SHOWROOM</h2>
+    <p>CUSTOMIZE • EXPERIENCE • RIDE</p>
+</section>
+
+<section class="showroom">
+
+<h2 class="heading">PREMIUM BIKE COLLECTION</h2>
+
+<div class="bike-container">
+
+<!-- RX100 -->
+
+<div class="bike-card" id="rx100">
+
+<img id="rxImage"
+src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=800"
+alt="RX100 Bike">
+
+<h2>YAMAHA RX100</h2>
+
+<div class="details">
+    <div>ENGINE<br><span>98cc</span></div>
+    <div>MILEAGE<br><span id="rxShowMileage">35 km/l</span></div>
+    <div>PRICE<br><span id="rxShowPrice">₹1,00,000</span></div>
+</div>
+
+<div class="custom">
+
+<h3>RX100 CUSTOMIZATION</h3>
+
+<label>Bike Name</label>
+<input id="rxName" value="YAMAHA RX100">
+
+<label>Modify Mileage</label>
+<input id="rxMileage" type="number" value="35">
+
+<label>Modify Price</label>
+<input id="rxPrice" type="number" value="100000">
+
+<label>Bike Colour</label>
+<select id="rxColor" onchange="changeColor('rxImage','rxColor')">
+    <option value="none">Original</option>
+    <option value="grayscale(1)">Black</option>
+    <option value="hue-rotate(190deg)">Blue</option>
+    <option value="hue-rotate(100deg)">Green</option>
+    <option value="sepia(1)">Vintage</option>
+</select>
+
+<button onclick="updateBike('rx')">
+UPDATE RX100
+</button>
+
+<div class="result" id="rxResult">
+Mileage: 35 km/l<br>
+Price: ₹1,00,000
+</div>
+
+</div>
+</div>
+
+<!-- R15 -->
+
+<div class="bike-card" id="r15">
+
+<img id="r15Image"
+src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=800"
+alt="R15 Bike">
+
+<h2>YAMAHA R15</h2>
+
+<div class="details">
+    <div>ENGINE<br><span>155cc</span></div>
+    <div>MILEAGE<br><span id="r15ShowMileage">45 km/l</span></div>
+    <div>PRICE<br><span id="r15ShowPrice">₹1,85,000</span></div>
+</div>
+
+<div class="custom">
+
+<h3>R15 CUSTOMIZATION</h3>
+
+<label>Bike Name</label>
+<input id="r15Name" value="YAMAHA R15">
+
+<label>Modify Mileage</label>
+<input id="r15Mileage" type="number" value="45">
+
+<label>Modify Price</label>
+<input id="r15Price" type="number" value="185000">
+
+<label>Bike Colour</label>
+<select id="r15Color" onchange="changeColor('r15Image','r15Color')">
+    <option value="none">Original</option>
+    <option value="grayscale(1)">Black</option>
+    <option value="hue-rotate(190deg)">Blue</option>
+    <option value="hue-rotate(100deg)">Green</option>
+    <option value="sepia(1)">Vintage</option>
+</select>
+
+<button onclick="updateBike('r15')">
+UPDATE R15
+</button>
+
+<div class="result" id="r15Result">
+Mileage: 45 km/l<br>
+Price: ₹1,85,000
+</div>
+
+</div>
+</div>
+
+</div>
+</section>
+
+<footer>
+    <h2>YAMAHA PREMIUM SHOWROOM</h2>
+    <p>3D Bike Customization Project</p>
+    <p>HTML | CSS | JAVASCRIPT</p>
+    <br>
+    <p>© 2026 Yamaha Showroom Demo</p>
+</footer>
+
+<script>
+
+function changeColor(imageId,selectId) {
+    let color = document.getElementById(selectId).value;
+    document.getElementById(imageId).style.filter = color;
+}
+
+function updateBike(type) {
+
+    let name = document.getElementById(type+"Name").value;
+    let mileage = Number(document.getElementById(type+"Mileage").value);
+    let price = Number(document.getElementById(type+"Price").value);
+
+    if(!name.trim() || !Number.isFinite(mileage) ||
+       !Number.isFinite(price) || mileage <= 0 || price <= 0) {
+        alert("Please enter valid details!");
+        return;
+    }
+
+    document.querySelector("#"+type+" h2").innerText = name;
+
+    document.getElementById(type+"ShowMileage").innerText =
+        mileage+" km/l";
+
+    document.getElementById(type+"ShowPrice").innerText =
+        "₹"+price.toLocaleString("en-IN");
+
+    document.getElementById(type+"Result").innerHTML =
+        "Bike: "+name+"<br>"+
+        "Updated Mileage: "+mileage+" km/l<br>"+
+        "Updated Price: ₹"+price.toLocaleString("en-IN");
+
+    alert(name+" Updated Successfully!");
+}
+
+</script>
+
+</body>
+</html>
